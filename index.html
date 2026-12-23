@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday, LABBBBBBBB! ❤️</title>
+  <style>
+    @import url('https://googleapis.com');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #EEEEEE;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #4a4a4a;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Full-Screen Safe-Boundary Photo Background */
+    #scattered-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1;
+      display: none;
+      animation: fadeIn 1.2s ease;
+    }
+
+    .scattered-polaroid {
+      position: absolute;
+      background: white;
+      padding: 5px 5px 15px 5px;
+      border-radius: 6px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+      width: clamp(88px, 12vw, 138px);
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), z-index 0s;
+      cursor: pointer;
+    }
+
+    .scattered-polaroid:hover {
+      transform: translate(-50%, -50%) scale(1.85) rotate(0deg) !important;
+      z-index: 100 !important;
+      box-shadow: 0 16px 35px rgba(0, 0, 0, 0.35);
+    }
+
+    .scattered-polaroid img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 3px;
+      display: block;
+      background: #ffeaa7;
+    }
+
+    .scattered-polaroid p {
+      font-size: 0.6rem;
+      margin-top: 4px;
+      color: #666;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Main Floating Card */
+    .container {
+      position: relative;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(12px);
+      width: 90%;
+      max-width: 430px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 24px;
+      padding: 30px 25px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18);
+      text-align: center;
+      transition: opacity 0.3s ease;
+    }
+
+    h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.6rem;
+      color: #e84393;
+      margin-bottom: 10px;
+    }
+
+    /* Step 1: Passcode Lock */
+    #lock-screen input {
+      width: 80%;
+      padding: 12px;
+      margin: 15px 0;
+      border: 2px solid #fd79a8;
+      border-radius: 12px;
+      text-align: center;
+      font-size: 1.1rem;
+      outline: none;
+    }
+
+    .btn {
+      background: #e84393;
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 4px 15px rgba(232, 67, 147, 0.3);
+    }
+
+    .btn:hover { background: #d63031; transform: translateY(-2px); }
+
+    /* Step 2: Main Content */
+    #main-content { display: none; animation: fadeIn 1s ease; }
+
+    /* Step 3: Interactive Letter */
+    .letter-box {
+      display: none;
+      background: #fff9fb;
+      border: 1px dashed #e84393;
+      border-radius: 15px;
+      padding: 20px;
+      margin-top: 20px;
+      text-align: left;
+      font-size: 0.9rem;
+      line-height: 1.7;
+      animation: slideUp 0.6s ease;
+    }
+
+    .peek-btn {
+      display: inline-block;
+      margin-top: 14px;
+      background: transparent;
+      border: 1px solid #e84393;
+      color: #e84393;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .peek-btn:hover {
+      background: #fff0f6;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+
+  <!-- Scattered Background Photos -->
+  <div id="scattered-bg"></div>
+
+  <div class="container" id="main-card">
+    <!-- LOCK SCREEN -->
+    <div id="lock-screen">
+      <h1>To Adi 🔒</h1>
+      <p style="font-size: 0.9rem; color: #777;">Enter the passcode to unlock:</p>
+      <input type="password" id="passcode" placeholder="Hint: 122496" maxlength="6">
+      <br>
+      <button class="btn" onclick="unlock()">Unlock Gift</button>
+      <p id="error-msg" style="color: #d63031; font-size: 0.8rem; margin-top: 10px;"></p>
+    </div>
+
+    <!-- MAIN GIFT PAGE -->
+    <div id="main-content">
+      <h1>Happy Birthday! 🎂</h1>
+      <p style="font-size: 0.9rem;">To my favorite person in the world</p>
+
+      <!-- Spotify Embed: You Belong With Me (Taylor's Version) -->
+      <div style="margin: 18px 0;">
+        <iframe data-testid="embed-iframe" style="border-radius:12px" 
+          src="https://open.spotify.com/embed/track/1qrpoAMXodY6895hGKoUpA?utm_source=generator&si=e723d8b4cdb04b0d" 
+          width="100%" 
+          height="152" 
+          frameBorder="0" 
+          allowfullscreen="" 
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+          loading="lazy">
+        </iframe>
+      </div>
+
+      <button class="btn" id="open-letter-btn" onclick="showLetter()">💌 Read My Letter</button>
+
+      <!-- Hidden Love Letter -->
+      <div class="letter-box" id="letter">
+        <p><strong>Dearest Adi,</strong></p><br>
+        <p>Happiest Birthday Lab!
+          Surprise! HAHAHAHAHA! Shocking sa? Nagamit akong pagka IT ahhahahha, Thank You AI for making it better! Gamita sa 
+          JavaScript ug HTML oi hahahahah.</p><br>
+        <p>
+
+          First of all, I want to say how grateful I am to have you in my life. You are not just my partner but also my 
+          best friend, my confidant, and my greatest source of happiness(hoayyy). Every moment we spend together is a treasure,
+           and I cherish each memory we've created including the balibags and hadrfucks(ugh gimingaw nako ato huhuh).
+          Thank you for choosing me. heheh I know sa kadaghang nimong babaye ga palibot sa imoha yet you still choose me ofc. And 
+        I just wanna say thank you for that. I have to be honest with you. Everytime na mo share ka sa imong plans na included ko kay 
+       deli japon ko katoo like, Lord, damgo raba ni? Please sagpaa ko, but all it kay true to life gyud sha. 
+      Thank you for sharing your chikas with me. Appreciate kaayu nako and I hope you will share it na dri ra nako hehe.
+   Thank you for spoiling me. I know mo ingnon gyud ka nga wala, but you always know na you spoil me in different ways. Forever 
+  ko aning spoiled brat ba hahahhaah, lab baka naman! HAHAHAHA. Manglaag nata ba T_T Please nani huhuhuhuhuh.</p><br>
+
+  <p>
+    Actually I nakatambak na btaw ni sa akong notes lab HAHAHAHAHA and I guess today is the right time na 
+    ipabasa bani nako nmo HAHAHAHHAA well it's somehow connected ra ghapon nis imong bday HAHAHAHAH..
+</p><br>
+<p>
+April 25,2026 243 days before siya 30<br>
+Labbbb murag gyud kag buang gyud, HAHAHAHHAAH, As I stare you dra sa salog kay dra man gyyd ka natug murag tala, I hope di ka mosuka kay mohilak 
+gyud ko HAHAHHAAHA, pero legit gyud tong gi yawit nmo ganina? Labyou? For me? Or for mau? Or for jessa? Btaw, lab sorry if dugay ko naka response 
+nmo ato nga time, wala ko kabalo if para akoa bato or deli huhuhuh gosh nganong ga tulo akong luha while ga type ani, to be honest dugay gyud kaayu ni 
+process sa akong hunahuna nganong ni ingnon ka ato. Out of nowhere, deli ba I'm on my meds? Deli mn sd ko hubog sd, ikaw rmn ngita gani kang ate des bsag 
+wa si ate des ddto ahahahaha, nanghagad pakag thailand ni sir Leeroy HAHAHAHAH, ang tanang faculty nabalaka nimo kay hubog naka nya modrive paka murag buang! 🫩🫩 
+Akala ko ma meet na nako si lord, ga buhat nakog rason unsaon nako pag atubang sila lola ug mamatay ko, HAHAHAHAHA pero balik ta atong imong gi labyou sa akoa oi? 
+Legit to? Ambot ug unsay mahitabo ani inig ka buntag. Mangutana ko nmo or deli? Hubog mn ka gud and kana btawng basen gimulto kas imong ex or ni mau ba? Promise, indenial
+ kay ko na para akoa to kay di ko ganahan masakitan😭, deli ko ganahan man assume😭, and if inkaso para akoa to? Uyab nata ana? HAHAHAHAHAH kapoyag overthink oi
+  arghhhh.. Lami na kay kag hagok ako kay wala kasabot ug tinoud ba to imong giingnon or gidaman kalang. Unsaon kaha nako sa if tinoud to sha, juskoooo.
+   Murag kauyab na guro ko this year pero pwede di usa? di pako ready and confused kay ko tungod aning akong meds. HAHAHAHAH iloveyou always lab!
+    Bahalag joke rato imong labyou sa akoaaa. Or deli to para sa akoa loveee ghapon tika, yieeeee Hardfuck later pls. HAHAHAHAHA eme!
+</p><br>
+<p>
+May 12 226 days before 30!<br>
+Labbbbbbbbb I'm gonna miss you so muchhhh, Ahhhh ataya sa buang oi, gibyaan ko nmo during apo! Ga imissyouuu2 pakang mau, tas nako wala😭. Nya karon mag 
+Thailand npd ka😭😭😭😭, Unsaonnn nako pag live ug pila ka days na wala kaaa?😭😭 HAHAHHAAH ka oa nako. hahahah Pero btaw lab! Have a safe flight and enjoy sa 
+imong pag stay dra sa Thailand! Agdaha gyud si sir Pats ug smoke hahh HAHAHAHAHAH, akonggg mga ipadalaaa dapat dad a ehhehe pweeaseeee🥹, pero hangyu nako lab baaa, 
+pwede next year manglaag ta dra? Eehehe I wanna go thereeeee so badddd, hasta sa camiguin hehehe. Anyways, Worth ita sa Implant oi HAHAHAHHAHA gi tyming gyud nako 
+before ka mo larga ug thailand HAHAHHAHAHAH so far okay rmn akong na feel mayta molangtad gyud ko ani and ma okay rako ani gyd hehehe. Iloveyou labbb!Arghhhh Mingawon
+ gyud ko nmo no jokee! Don't worry! Update rako nmo and mag wait sa imong chats hehshehs. Mwa mwa chup2!
+</p><br>
+<p>
+June 22 185 days before 30!<br>
+Bsag tugnaw kayng nustar kay singot kay akong ilok AHAHAHAHA hoi, first time dinner mn tani na sa mall, ahhh bahalaaa namo dra, simple ra kaayu sha ba 
+kay unlike ninyo ni mau kay mag restaurant gyud mog laysho! Ahhhhh nangigingyud ko no joke, pwede mag solo nlng kog adto ug restaurants? imoha money hehsheh
+ or akoa if maka work ko..mayta lord oi, huhuhuh.now going back, buang gyudddd it's soo memorable sa akoa to the point na maka think ko na ataya oi kabalo ko na 
+ deli ingnon ani akong gusto na dinner pero hoooo lorddd imagineee public placeee tasss kamiii ra kuyog, jusko lord. More please moreeeeee 😭😭. You know what lab...
+  Thank you kaayu, for supporting me, sa kani na kabalo ko impossible kaayu ko madala, deli gyud btaw ako ang pinaka stand out ddto, bati kog sinina and all. 
+  But I promise na next year ma bag o na akong wardrobe gyud 😭 chuy2 nako nya mag tirzir nako para skinny af ko ba HAHAHHAAH pwede di nlng mo kaon? HAHAHHA btaw,
+   honestly, I hope naa raka ddto the whole time lab, so that you witnessed how happy I am 😭, like bahalag na fomo ko ddto basta lipaya lagi nako noon, 
+   bahalag saket kay akong tiil hahahah tungod aning heels nako HAHAHAHAH pero ahhhhh everything, kay syempre di mani ma tuman tanan ug wala ka (char! HAHAHAHAH) 
+   Thank you lab, Manifesting na naa nsay laeng ingnon ani tas mangaon npd ta arghh lordd please let me win this time☹️😔.
+</p><br>
+<p>
+Oct 06 79 days before 30<br>
+
+Hi lab ehshhehe, Wala mn nako ginasay sa imoha nob na, deli ko mawala sa imoha despite sa nahitabo sa imoha, but I hope na feel sa imoha na gapabilin ko sa imoha hehehe, pina kuya NJ ba in sickness and in health, till death do us part HAHAHAHAHAH crazy kay sha Hahhaah, pero okay na akong samad lab hehehe Thank you sa pag atiman nako until now na okay2 nako akong kamot nlng deli hahahah pero bun og ra cguro ni. Sunod adlaw mang larga namo sa MNL, amping mo labbb di ra mabalaka lab always na nakong gina pray and manifest na maka work ka Asap hehehehe ofc I include you in my prayers, 
+na unta ma akoa nako fully😭🙄, Nya ma hard launch naba HAHAHAHAH, I know layo ra kaayu na sha pero libreng mangarap kahit 
+impossible dzuh🙄. HAHAHHAAH. basta lab hahhh sperm donor taka aron brayt akong anak, bsag isa lang akong anak, way papa, a
+ko ra bahala ug atiman basta ang ka brayt kay imoha gyud, pero what if hasta nawong ma copy? Giatay nlng gyud HAHAHAHAHAH pero 
+ana lang I know wala paka ana nga stage pero ana lang kay ako ganahan ko na naay bata pero kanang imohang genes/ ug DNA 🧬 baaaa para chuy2 HAHAHAH. Iloveyou lab! 
+Alwayssssss and foreverrr! Pero what if?
+</p><br>
+<p>
+Nov 22 32 Days before 30<br>
+Labbb legit ning 4 kabouk anak?HAHAHAHAHA too nako 2 ra😭😭, Not in this economy labbbb😭😭 labbbb Pleaseeee dapat dato ta ana, ay beforeee anang anak2 kay
+ papasoha kog international stagee please you know na dream gyud na nako😭, after ana okay nako. 4 ray gusto nimo? Di ka ganahan ug 6? Or 12 kabouk pata murag
+  have a couple kids got the whole block looking like you?HAHAHA TUKAR NAPD ANG TAYLOR SWIFT ANG BUANG hahahaha pero hoay unexpected nmn ni tanan lab woi jusko
+   unsay sunod ani lab? Hardlaunch? Yes please(?) HAHAHHAHA. Always remember lab na support rako ug unsa imong galaw lab! Naa rako salig rako gyud! Iloveyouuuuu sooomuchhhh 🫀
+</p><br>
+<p> 
+Dec 2 22 days before 30<br>
+Hoay labbbbbb, unsa nmn niii? hahahhahahaa mauwaw ko sa imo fam gyud piskot gyud ni oi, tanggal angas nako lab hahhh Goodness. HAHAHAHA kaya nako moatubang ug ginikanan 
+sa atong mga kauban pero kani? Ahhhhh jusko, ipa ila2 pagyud ko nimo nga as Kita na? HAHAHAHAHA mag monthsary ta ani lab? HAHAHAHHAHAHAA IF YES THEN UNSA NGA 
+DATE? HAHAHAHAHA else return 0; nlng lab HAHAHHAHAHAAH 😬😬😬. Nakuyawan nako pero unsaon ni nako? 😭 HAHHAHAA arghhh this is so newww to me gyud mauwaw kooo. 
+First time sd nako ma experience na deli bundakan ug plato sa imo fam hedhehsehe ta mayor nestor nata na! Civil lang ba di kita lang nakahibaw HAHAHAHHAAH char langs😭
+</p><br>
+<p>
+Dec 10; 14 days before 30<br>
+Lab lami kay kag hagok, hehehehe ga cge rakog tutok nimo while natug ka, HAHAHAHAHAHA di japon mo sink in sa akoa tanan lab heheheh, like blue badge dri sa imo hauz. 
+then naa nakoy keys dri. OMFG! Grabeeehaa gyud nga pagkaspoil gyud, wala ko kabalo lab unsay mo dagan sa imong hunahuna ron maybe work, money, pay bills, and save
+ money nana cguro na. Pero naa paba kaha ko ana lab sa? love paba ghapon ko nmo bsag kaspa nlng ko sa imong ulo? HAHAHAHAHA ataya wala lang nakita ra nako sa tiktok.
+  Do you love me cause you have to? Or cause you see her in me? IDK mahadlok ko mangutana nmo ana kay mahadlok ko masakitan, hehehe mohilak plng ko kalit heheh.
+</p><br>
+<p>
+December 18<br>
+Lab mura gyud tag naunsa ani ga kayat sa higaan sa imong mama ug papa HAHHAAHHAHAHA pero Happy birthday lab in advance! HAAHHAAH TOO NAKO NAAY HATAG MESSAGE2
+ GANINA WALA MAN SO ARI NLNG NAKO ILAHAD hahahaa
+
+<br>Lab,<br>
+Advance happy birthday! And welcome to your 30's! HAHAHAHA I know na sa imong age kay ready na mang settle ang mga oatch. Pero gi choose nmo na mo 
+settle pero naa nako hoi! Murag shet HAHAHAH of all the girls! Ako gyud, yey!!! Gaan ug anak bi hehehe
+Btaw, Thank you! Thank you! For existing, I'm so grateful and thankful sa imong gipang buhat para sa atoang duha, I hope you learn so many lessons,
+ you realized some things, And of course you will never stop chasing your goal, ang mo graduate😅 hehehehe. I'm the first person na grabe ka proud sa imoha, 
+ proud na gani ko sa imong progress ron, except sa pag smoke hahahah, cge nlng basta mo undang naka ana asap, I hope tuloy2 nana imong mga giplan lab ug wala 
+ nay delays hehehe, Always remember na always ko naa ra and nisalig sa imoha sa times na feel nmo deli na nmo kaya, Always remember na in your lowest days, 
+ I'll stay by your side. Through your lowest and darkest days, naa rako. Hehehehe Histuna nani ey murag corny na kaayu ko. Hahhaha <br>Iloveyou lab Always!!!! 
+ In all ways😚 and Happiest Birthday!!
+
+<br> -Leanne (the missing semicolon in your line 30) line 30 console.log (Hello 30!)
+
+<br>Happiest birthday lab! iloveyouuuuu! More chikas, bonds and memories with you!
+</p><br>
+     
+  </p>
+        </p><br>
+        <p>I hope all your wishes come true this year, and I can't wait to create many more memories together. I love you endlessly!</p><br>
+        <p>Forever yours,<br><strong>Leanne</strong></p>
+      </div>
+
+      <br>
+      <button class="peek-btn" onclick="toggleCardOpacity()">👀 Peek at Background Photos</button>
+    </div>
+  </div>
+
+  <script>
+    const SECRET_CODE = "122496"; 
+
+    // Matches your exact 23 photos inside adi-birthday/ (photo1 to photo24, skipping 14)
+    const photos = [
+      { file: "photo1.jpg",   caption: "Memory #1 ✨" },
+      { file: "photo2.jpg",   caption: "Memory #2 ❤️" },
+      { file: "photo3.jpg",   caption: "Memory #3 🥰" },
+      { file: "photo4.jpg",   caption: "Memory #4 🌸" },
+      { file: "photo5.jpg",   caption: "Memory #5 📸" },
+      { file: "photo6.jpg",   caption: "Memory #6 💕" },
+      { file: "photo7.jpg",   caption: "Memory #7 🌟" },
+      { file: "photo8.jpg",   caption: "Memory #8 🫶" },
+      { file: "photo9.jpg",   caption: "Memory #9 ☀️" },
+      { file: "photo10.jpg",  caption: "Memory #10 🎶" },
+      { file: "photo11.jpg",  caption: "Memory #11 🍰" },
+      { file: "photo12.jpg",  caption: "Memory #12 💌" },
+      { file: "photo13.jpg",  caption: "Memory #13 🌷" },
+      { file: "photo15.jpg",  caption: "Memory #14 ✨" },
+      { file: "photo16.jpeg", caption: "Memory #15 ❤️" },
+      { file: "photo17.jpg",  caption: "Memory #16 🥰" },
+      { file: "photo18.jpg",  caption: "Memory #17 🌸" },
+      { file: "photo19.jpeg", caption: "Memory #18 📸" },
+      { file: "photo20.jpg",  caption: "Memory #19 💕" },
+      { file: "photo21.jpeg", caption: "Memory #20 🌟" },
+      { file: "photo22.jpeg", caption: "Memory #21 🫶" },
+      { file: "photo23.jpg",  caption: "Memory #22 ☀️" },
+      { file: "photo24.jpg",  caption: "Memory #23 🎂" }
+    ];
+
+    // 23 staggered positions safely inside the screen edges (8% to 92%)
+    const safePositions = [
+      { x: 9, y: 10 },  { x: 26, y: 8 },   { x: 45, y: 11 },  { x: 64, y: 8 },   { x: 82, y: 10 },  { x: 91, y: 24 },
+      { x: 11, y: 27 }, { x: 29, y: 24 },  { x: 71, y: 25 },  { x: 8, y: 46 },   { x: 24, y: 44 },  { x: 76, y: 45 },
+      { x: 91, y: 48 }, { x: 10, y: 66 },  { x: 27, y: 64 },  { x: 73, y: 65 },  { x: 90, y: 68 },  { x: 12, y: 86 },
+      { x: 29, y: 89 }, { x: 47, y: 87 },  { x: 65, y: 89 },  { x: 83, y: 86 },  { x: 50, y: 22 }
+    ];
+
+    safePositions.sort(() => Math.random() - 0.5);
+    const bgContainer = document.getElementById('scattered-bg');
+
+    photos.forEach((item, index) => {
+      const pos = safePositions[index];
+      const finalX = Math.max(8, Math.min(92, pos.x + (Math.random() * 4 - 2)));
+      const finalY = Math.max(8, Math.min(92, pos.y + (Math.random() * 4 - 2)));
+      const angle = Math.floor(Math.random() * 44) - 22;
+
+      const card = document.createElement('div');
+      card.className = 'scattered-polaroid';
+      card.style.left = `${finalX}%`;
+      card.style.top = `${finalY}%`;
+      card.style.transform = `translate(-50%, -50%) rotate(${angle}deg)`;
+      card.style.zIndex = Math.floor(Math.random() * 23) + 1;
+
+      card.innerHTML = `
+        <img src="adi-birthday/${item.file}" alt="${item.caption}">
+        <p>${item.caption}</p>
+      `;
+      bgContainer.appendChild(card);
+    });
+
+    function unlock() {
+      const input = document.getElementById('passcode').value;
+      const error = document.getElementById('error-msg');
+      
+      if (input === SECRET_CODE) {
+        document.getElementById('lock-screen').style.display = 'none';
+        document.getElementById('main-content').style.display = 'block';
+        document.getElementById('scattered-bg').style.display = 'block';
+      } else {
+        error.innerText = "Wrong passcode! Try again 🥺";
+      }
+    }
+
+    function showLetter() {
+      document.getElementById('letter').style.display = 'block';
+      document.getElementById('open-letter-btn').style.display = 'none';
+    }
+
+    let isFaded = false;
+    function toggleCardOpacity() {
+      const card = document.getElementById('main-card');
+      isFaded = !isFaded;
+      card.style.opacity = isFaded ? "0.18" : "1";
+    }
+  </script>
+
+</body>
+</html>
